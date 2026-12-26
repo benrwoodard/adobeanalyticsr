@@ -163,6 +163,13 @@ The default for any search string is to use \code{CONTAINS}. Consider a query wh
 \item \code{search = c("CONTAINS 'mobile'", "CONTAINS 'search'")} will return results where \code{mobiledevicetype} contains "mobile" and, within those results, results where \code{lasttouchchannel} contains "search".
 \item \code{search = c("(CONTAINS 'mobile') OR (CONTAINS 'tablet')", "(MATCH 'paid search')")} will return results where \code{mobiledevicetype} contains "mobile" \emph{or} "tablet" and, within those results, will only include results where \code{lasttouchchannel} exactly matches "paid search" (but is case-insensitive, so would return "Paid Search" values).
 }
+
+Search terms are enclosed in single quotes, so any apostrophe or single quote inside a search term must be
+escaped with a backslash. Because R string literals also use backslashes for escaping, write \code{"\\\\'"} in R
+so a literal backslash precedes the apostrophe in the search clause:
+\itemize{
+\item \code{search = "MATCH 'What\\\\'s New'"} escapes the apostrophe and matches rows for \strong{What's New} (an unescaped apostrophe such as \code{search = "MATCH 'What's New'"} ends the quoted term early and fails).
+}
 }
 }
 \seealso{
