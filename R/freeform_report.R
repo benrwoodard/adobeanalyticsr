@@ -69,6 +69,12 @@
 #' - `search = c("CONTAINS 'mobile'", "CONTAINS 'search'")` will return results where `mobiledevicetype` contains "mobile" and, within those results, results where `lasttouchchannel` contains "search".
 #' - `search = c("(CONTAINS 'mobile') OR (CONTAINS 'tablet')", "(MATCH 'paid search')")` will return results where `mobiledevicetype` contains "mobile" _or_ "tablet" and, within those results, will only include results where `lasttouchchannel` exactly matches "paid search" (but is case-insensitive, so would return "Paid Search" values).
 #'
+#' Search terms are enclosed in single quotes, so any apostrophe or single quote inside a search term must be
+#' escaped with a backslash. Because R string literals also use backslashes for escaping, write `"\\'"` in R
+#' so a literal backslash precedes the apostrophe in the search clause:
+#'
+#' - `search = "MATCH 'What\\'s New'"` escapes the apostrophe and matches rows for **What's New** (an unescaped apostrophe such as `search = "MATCH 'What's New'"` ends the quoted term early and fails).
+#'
 #' @seealso [get_me()], [aw_get_reportsuites()], [aw_get_segments()],
 #' [aw_get_dimensions()], [aw_get_metrics()], [aw_get_calculatedmetrics()],
 #' [aw_segment_table()]
